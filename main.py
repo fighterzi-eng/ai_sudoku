@@ -6,7 +6,7 @@ game = Game()
 gui = SudokuGUI("Sudoku CSP Solver", list(DIFFICULTY))
 clues = None   # board as it was when the AI started solving; not None => board locked
  
- 
+DEBUG=True
 def roles():
     #determine if the cell is bad or player or board originally
     conflicts = game.conflict_cells()
@@ -61,10 +61,15 @@ def edit(r, c, text):
  
 def solve():
     global clues
-    ok, message = game.validate()
+    ok, info = game.validate(DEBUG)   # info = message, or the trace steps in debug mode
     if not ok:
-        gui.set_status(message, "red")
-        show()
+        gui.clear_log()
+        if DEBUG:
+            gui.set_status("No solution found, replaying the steps for debugging", "red")
+            gui.play(info, roles(), editable())
+        else:
+            gui.set_status(info, "red")
+            show()
         return
     if clues is None:
         clues = [row[:] for row in game.grid]

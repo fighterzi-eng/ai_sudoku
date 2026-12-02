@@ -26,7 +26,7 @@ class Game:
     def blank_grid():
         return [[0] * 9 for _ in range(9)]
  
-    # ---------- creating boards ----------
+  
     def clear(self):
        
         self.puzzle = self.blank_grid()
@@ -64,13 +64,16 @@ class Game:
         return {(r, c) for r in range(9) for c in range(9)
                 if self.grid[r][c] and search.find_conflicts(r, c, self.grid[r][c])}
  
-    def validate(self):
+    def validate(self,debug=False):
       
         bad = self.conflict_cells()
         if bad:
             cells = ", ".join(f"({r + 1},{c + 1})" for r, c in sorted(bad))
             return False, f"Rule violated at (row,col): {cells}"
-        if not Search(self.grid).solve():
+        test=Search(self.grid,debug)
+        if not test.solve():
+            if debug:
+                return False,test.steps
             return False, "The board has no solution"
         return True, "OK"
  

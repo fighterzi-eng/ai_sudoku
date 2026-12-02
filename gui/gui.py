@@ -88,8 +88,7 @@ class SudokuGUI:
         self._set_editable(editable)
  
     def play(self, frames, roles, editable):
-        """Animate frames, a list of (message, grid): ~200 screen updates,
-        every message goes to the log."""
+     
         self.stop()
         self._set_editable(editable)
         if frames:
